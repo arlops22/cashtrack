@@ -68,7 +68,7 @@ jobs:
             - name: Install NodeJS
               uses: actions/setup-node@v7
               with:
-                  node-version-file: backend/.nvmrc
+                  node-version: '24.x'
                   cache: npm
                   cache-dependency-path: backend/package-lock.json
 
