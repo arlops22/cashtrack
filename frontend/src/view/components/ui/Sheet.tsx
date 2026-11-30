@@ -55,7 +55,7 @@ export function SheetContent({
                 {children}
                 {showCloseButton && (
                     <SheetPrimitive.Close data-slot="sheet-close" asChild>
-                        <Button variant="icon" className="absolute top-3 right-3">
+                        <Button variant="ghost" size="icon" color="secondary" className="absolute top-3 right-3">
                             <XIcon />
                             <span className="sr-only">Close</span>
                         </Button>

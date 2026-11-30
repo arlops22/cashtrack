@@ -89,7 +89,7 @@ export default function DateRangePickerField(props: TProps) {
                                     );
                                 })}
                             </div>
-                            <DateRangePicker onChange={onChange} value={value ?? new Date()} />
+                            <DateRangePicker onChange={onChange} value={value} />
                         </div>
                     </PopoverPrimitive.Content>
                 </PopoverPrimitive.Portal>

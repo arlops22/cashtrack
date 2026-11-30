@@ -16,7 +16,9 @@ concurrency:
 
 jobs:
     backend:
-        uses: ./.github/workflows/_backend.yml
+        - name: CashTrack Backend
+          uses: ./.github/workflows/_backend.yml
 
     frontend:
-        uses: ./.github/workflows/_frontend.yml
+        - name: CashTrack Frotend
+          uses: ./.github/workflows/_frontend.yml
