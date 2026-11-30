@@ -97,7 +97,7 @@ export function TransactionProvider({ children }: { children: React.ReactNode })
                 onSuccess: onCloseModal,
             },
         );
-    }, [modal, deleteTransaction, onCloseModal]);
+    }, [modal, filters.account, deleteTransaction, onCloseModal]);
 
     const value = useMemo<TransactionContextProps>(
         () => ({
@@ -121,6 +121,7 @@ export function TransactionProvider({ children }: { children: React.ReactNode })
             categoryOptions,
             transactionsData,
             isLoading,
+            isLoadingCategories,
             filters,
             setFilters,
             isFilterModalOpen,

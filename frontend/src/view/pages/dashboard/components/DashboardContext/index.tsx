@@ -44,7 +44,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
             setSelectedAccount,
             isLoadingMetrics: isLoading || isUserLoading,
         }),
-        [user, metrics, range, setRange, selectedAccount, setSelectedAccount, , isLoading],
+        [user, metrics, range, setRange, selectedAccount, setSelectedAccount, isLoading, isUserLoading],
     );
 
     return <DashboardContext value={value}>{children}</DashboardContext>;

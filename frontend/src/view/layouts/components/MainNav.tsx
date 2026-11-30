@@ -11,28 +11,35 @@ type TProps = {
 };
 
 export default function MainNav({ items }: TProps) {
-    const { t } = useTranslation();
-    const { isMobile, toggleSidebar } = useSidebar();
-
     return (
         <SidebarGroup>
             <SidebarMenu>
-                {items.map(({ path, title, icon: Icon }) => (
-                    <SidebarMenuItem key={path}>
-                        <SidebarMenuButton
-                            tooltip={title}
-                            asChild
-                            isActive={Boolean(useMatch({ path, end: path === '/' }))}
-                            onClick={isMobile ? toggleSidebar : () => {}}
-                        >
-                            <NavLink to={path} end={path === '/'} title={title}>
-                                <Icon size={16} />
-                                <span>{t(title)}</span>
-                            </NavLink>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
+                {items.map(item => (
+                    <MainNavItem key={item.path} item={item} />
                 ))}
             </SidebarMenu>
         </SidebarGroup>
+    );
+}
+
+function MainNavItem({ item: { path, title, icon: Icon } }: { item: NavItem }) {
+    const { t } = useTranslation();
+    const { isMobile, toggleSidebar } = useSidebar();
+    const isActive = Boolean(useMatch({ path, end: path === '/' }));
+
+    return (
+        <SidebarMenuItem>
+            <SidebarMenuButton
+                tooltip={title}
+                asChild
+                isActive={isActive}
+                onClick={isMobile ? toggleSidebar : () => {}}
+            >
+                <NavLink to={path} end={path === '/'} title={title}>
+                    <Icon size={16} />
+                    <span>{t(title)}</span>
+                </NavLink>
+            </SidebarMenuButton>
+        </SidebarMenuItem>
     );
 }

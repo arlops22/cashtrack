@@ -52,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem(localStorageKeys.ACCESS_TOKEN);
         queryClient.clear();
         setHasToken(false);
-    }, []);
+    }, [queryClient]);
 
     useEffect(
         () =>

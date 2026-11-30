@@ -59,7 +59,9 @@ export function SidebarProvider({
 
             try {
                 localStorage.setItem(STORAGE_KEY, String(openState));
-            } catch {}
+            } catch {
+                // localStorage unavailable
+            }
         },
         [open, _setOpen],
     );
