@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-
-import { categoriesService } from '../services/categoriesService';
 import toast from 'react-hot-toast';
+
+import i18n from '../i18n';
+import { categoriesService } from '../services/categoriesService';
 
 const CATEGORY_KEY = 'categories';
 
@@ -20,7 +21,7 @@ export function useCreateCategory() {
     return useMutation({
         mutationFn: categoriesService.create,
         onSuccess: () => {
-            toast.success('Category successfuly created!');
+            toast.success(i18n.t('categories.toast.created'));
             return queryClient.invalidateQueries({ queryKey: [CATEGORY_KEY] });
         },
     });
@@ -32,7 +33,7 @@ export function useUpdateCategory() {
     return useMutation({
         mutationFn: categoriesService.update,
         onSuccess: () => {
-            toast.success('Category successfuly updated!');
+            toast.success(i18n.t('categories.toast.updated'));
             return queryClient.invalidateQueries({ queryKey: [CATEGORY_KEY] });
         },
     });
@@ -44,7 +45,7 @@ export function useDeleteCategory() {
     return useMutation({
         mutationFn: categoriesService.delete,
         onSuccess: () => {
-            toast.success('Category successfuly deleted!');
+            toast.success(i18n.t('categories.toast.deleted'));
             return queryClient.invalidateQueries({ queryKey: [CATEGORY_KEY] });
         },
     });

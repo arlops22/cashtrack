@@ -3,6 +3,8 @@ import { Calendar } from 'lucide-react';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import type { DateRange } from 'react-day-picker';
 import moment from 'moment';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import { cn, getDateRangePresets, type DateRangePreset } from '../../app/utils';
 
@@ -19,11 +21,11 @@ const isSameDay = (a?: Date, b?: Date) => a !== undefined && b !== undefined && 
 
 const isSameRange = (a: DateRange, b: DateRange) => isSameDay(a.from, b.from) && isSameDay(a.to, b.to);
 
-function formatRangeLabel(value: DateRange, presets: DateRangePreset[]) {
+function formatRangeLabel(value: DateRange, presets: DateRangePreset[], t: TFunction) {
     const matchingPreset = presets.find(({ range }) => isSameRange(range, value));
     if (matchingPreset) return matchingPreset.label;
 
-    if (!value.from) return 'Select period';
+    if (!value.from) return t('dateRange.selectPeriod');
 
     const from = moment(value.from).format('ll');
     if (!value.to || isSameDay(value.from, value.to)) return from;
@@ -32,6 +34,7 @@ function formatRangeLabel(value: DateRange, presets: DateRangePreset[]) {
 }
 
 export default function DateRangePickerField(props: TProps) {
+    const { t } = useTranslation();
     const { value, onChange, className } = props;
 
     const [open, setOpen] = useState(false);
@@ -55,7 +58,7 @@ export default function DateRangePickerField(props: TProps) {
                         size="md"
                     >
                         <Calendar size={20} />
-                        {<span className="text-body-lg">{formatRangeLabel(value, presets)}</span>}
+                        {<span className="text-body-lg">{formatRangeLabel(value, presets, t)}</span>}
                     </Button>
                 </PopoverPrimitive.Trigger>
 

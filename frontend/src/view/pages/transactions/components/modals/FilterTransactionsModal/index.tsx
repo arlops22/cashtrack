@@ -50,7 +50,7 @@ export default function FilterTransactionsModal() {
                             options={[
                                 {
                                     value: ALL,
-                                    label: 'All',
+                                    label: t('transactions.filterModal.allCategories'),
                                 },
                                 ...categoryOptions,
                             ]}
@@ -70,7 +70,7 @@ export default function FilterTransactionsModal() {
                             options={[
                                 {
                                     value: ALL,
-                                    label: 'All',
+                                    label: t('transactions.filterModal.allMethods'),
                                 },
                                 {
                                     value: 'CREDIT',

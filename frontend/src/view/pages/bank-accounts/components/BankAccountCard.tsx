@@ -1,4 +1,5 @@
 import { ChartNoAxesCombined, CircleX, CreditCard, Edit, PiggyBank } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import type { BankAccount } from '../../../../app/entities/BankAccount';
 import { formatCurrency } from '../../../../app/utils/formatCurrency';
@@ -23,6 +24,7 @@ type TProps = {
 };
 
 export default function BankAccountCard(props: TProps) {
+    const { t } = useTranslation();
     const { accountName, balance, type, color, onEdit, onDelete } = props;
 
     const Icon = TYPE_ICONS[type].icon;
@@ -52,7 +54,7 @@ export default function BankAccountCard(props: TProps) {
             </div>
             <div>
                 <Typography color="gray-700" variant="body-sm">
-                    Actual balance
+                    {t('bankAccounts.actualBalance')}
                 </Typography>
                 <Typography variant="body-lg">{formatCurrency(balance)}</Typography>
             </div>

@@ -17,3 +17,11 @@ export function formatCurrency(
         signDisplay,
     }).format(value);
 }
+
+export function getCurrencyInputFormat() {
+    const isEnglish = i18n.resolvedLanguage?.startsWith('en');
+
+    return isEnglish
+        ? { prefix: '$ ', thousandSeparator: ',', decimalSeparator: '.' }
+        : { prefix: 'R$ ', thousandSeparator: '.', decimalSeparator: ',' };
+}

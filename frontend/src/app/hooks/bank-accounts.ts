@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
+import i18n from '../i18n';
 import { bankAccountsService } from '../services/bankAccountsService';
 
 export const USER_KEY = 'me';
@@ -11,7 +12,7 @@ export function useCreateBankAccount() {
     return useMutation({
         mutationFn: bankAccountsService.create,
         onSuccess: () => {
-            toast.success('Account successfuly created!');
+            toast.success(i18n.t('bankAccounts.toast.created'));
             return queryClient.invalidateQueries({ queryKey: [USER_KEY] });
         },
     });
@@ -23,7 +24,7 @@ export function useUpdateBankAccount() {
     return useMutation({
         mutationFn: bankAccountsService.update,
         onSuccess: () => {
-            toast.success('Account successfuly updated!');
+            toast.success(i18n.t('bankAccounts.toast.updated'));
             return queryClient.invalidateQueries({ queryKey: [USER_KEY] });
         },
     });
@@ -35,7 +36,7 @@ export function useDeleteBankAccount() {
     return useMutation({
         mutationFn: bankAccountsService.delete,
         onSuccess: () => {
-            toast.success('Account successfuly deleted!');
+            toast.success(i18n.t('bankAccounts.toast.deleted'));
             return queryClient.invalidateQueries({ queryKey: [USER_KEY] });
         },
     });

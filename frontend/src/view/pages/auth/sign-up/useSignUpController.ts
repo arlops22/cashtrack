@@ -1,24 +1,31 @@
+import { useMemo } from 'react';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import { useAuth } from '../../../../app/hooks/useAuth';
 import { authService } from '../../../../app/services/authService';
 
-const schema = z.object({
-    firstName: z.string().trim().min(1, 'Enter a valid first name'),
-    lastName: z.string().trim().min(1, 'Enter a valid last name'),
-    email: z.email('Enter a valid first name'),
-    password: z.string().min(8, 'The passowrd must have at least 8 characters'),
-});
+const createSchema = (t: TFunction) =>
+    z.object({
+        firstName: z.string().trim().min(1, t('validation.firstName')),
+        lastName: z.string().trim().min(1, t('validation.lastName')),
+        email: z.email(t('validation.invalidEmail')),
+        password: z.string().min(8, t('validation.passwordMin')),
+    });
 
-export type SignUpSchema = z.infer<typeof schema>;
+export type SignUpSchema = z.infer<ReturnType<typeof createSchema>>;
 
 export function useSignUpController() {
+    const { t } = useTranslation();
     const { signIn } = useAuth();
+
+    const schema = useMemo(() => createSchema(t), [t]);
 
     const {
         register,
@@ -32,9 +39,9 @@ export function useSignUpController() {
         mutationFn: authService.signUp,
         onSuccess: ({ accessToken }) => signIn(accessToken),
         onError: error => {
-            const isInvalidCredentials = isAxiosError(error) && error.response?.status === 409;
+            const isEmailInUse = isAxiosError(error) && error.response?.status === 409;
 
-            toast.error(isInvalidCredentials ? 'Invalid Credentials!' : 'Unable to sign up. Please try again.');
+            toast.error(isEmailInUse ? t('auth.signUp.emailInUse') : t('auth.signUp.error'));
         },
     });
 

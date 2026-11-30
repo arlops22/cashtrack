@@ -11,7 +11,10 @@
         "edit": "Editar",
         "delete": "Excluir",
         "reset": "Limpar",
-        "filters": "Filtros"
+        "filters": "Filtros",
+        "yes": "Sim",
+        "cancel": "Cancelar",
+        "selectColor": "Selecionar cor"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -38,7 +41,8 @@
             "submit": "Criar conta",
             "emailInUse": "Este e-mail já está em uso.",
             "error": "Não foi possível criar a conta. Tente novamente."
-        }
+        },
+        "sessionExpired": "Sessão expirada!"
     },
     "dashboard": {
         "title": "Dashboard",
@@ -78,6 +82,11 @@
         },
         "delete": {
             "confirm": "Tem certeza de que deseja excluir a conta {{name}}?"
+        },
+        "toast": {
+            "created": "Conta criada com sucesso!",
+            "updated": "Conta atualizada com sucesso!",
+            "deleted": "Conta excluída com sucesso!"
         }
     },
     "categories": {
@@ -94,6 +103,11 @@
         },
         "delete": {
             "confirm": "Tem certeza de que deseja excluir a categoria {{name}}?"
+        },
+        "toast": {
+            "created": "Categoria criada com sucesso!",
+            "updated": "Categoria atualizada com sucesso!",
+            "deleted": "Categoria excluída com sucesso!"
         }
     },
     "transactions": {
@@ -140,6 +154,11 @@
         },
         "delete": {
             "confirm": "Tem certeza de que deseja excluir a transação {{name}}?"
+        },
+        "toast": {
+            "created": "Transação criada com sucesso!",
+            "updated": "Transação atualizada com sucesso!",
+            "deleted": "Transação excluída com sucesso!"
         }
     },
     "transactionTypes": {

@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
+import i18n from '../i18n';
+
 import type { TransactionsFilter } from '../services/transactionsService/get';
 import type { MetricsFilter } from '../services/transactionsService/metrics';
 import { transactionsService } from '../services/transactionsService';
@@ -38,7 +40,7 @@ export function useCreateTransaction() {
     return useMutation({
         mutationFn: transactionsService.create,
         onSuccess: () => {
-            toast.success('Transaction successfuly created!');
+            toast.success(i18n.t('transactions.toast.created'));
             return Promise.all([
                 queryClient.invalidateQueries({ queryKey: [TRANSACTION_KEY] }),
                 queryClient.invalidateQueries({ queryKey: [USER_KEY] }),
@@ -53,7 +55,7 @@ export function useUpdateTransaction() {
     return useMutation({
         mutationFn: transactionsService.update,
         onSuccess: () => {
-            toast.success('Transaction successfuly updated!');
+            toast.success(i18n.t('transactions.toast.updated'));
             return Promise.all([
                 queryClient.invalidateQueries({ queryKey: [TRANSACTION_KEY] }),
                 queryClient.invalidateQueries({ queryKey: [USER_KEY] }),
@@ -68,7 +70,7 @@ export function useDeleteTransaction() {
     return useMutation({
         mutationFn: transactionsService.delete,
         onSuccess: () => {
-            toast.success('Transaction successfuly deleted!');
+            toast.success(i18n.t('transactions.toast.deleted'));
             return Promise.all([
                 queryClient.invalidateQueries({ queryKey: [TRANSACTION_KEY] }),
                 queryClient.invalidateQueries({ queryKey: [USER_KEY] }),

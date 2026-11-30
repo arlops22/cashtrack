@@ -1,4 +1,5 @@
 import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { useCategoryFormController } from './useCategoryFormController';
 import { useCategory } from '../../CategoryContext/useCategory';
@@ -9,6 +10,7 @@ import Button from '../../../../../components/Button';
 import ColorPickerField from '../../../../../components/ColorPickerField';
 
 export default function CategoryModal() {
+    const { t } = useTranslation();
     const { modal, onCloseModal } = useCategory();
     const { handleSubmit, register, errors, isPending, control } = useCategoryFormController();
 
@@ -16,12 +18,12 @@ export default function CategoryModal() {
         <Modal
             open={modal.type === 'create' || modal.type === 'edit'}
             onClose={onCloseModal}
-            title={modal.category ? 'Edit category' : 'New category'}
+            title={modal.category ? t('categories.modal.editTitle') : t('categories.modal.createTitle')}
         >
             <form onSubmit={handleSubmit}>
                 <Input
                     type="text"
-                    placeholder="Name"
+                    placeholder={t('common.name')}
                     className="mb-4"
                     error={errors.name?.message}
                     {...register('name')}
@@ -35,7 +37,7 @@ export default function CategoryModal() {
                     )}
                 />
                 <Button isLoading={isPending} className="w-full" type="submit">
-                    Save category
+                    {t('categories.modal.submit')}
                 </Button>
             </form>
         </Modal>

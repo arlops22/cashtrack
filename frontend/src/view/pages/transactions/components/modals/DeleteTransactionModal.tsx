@@ -14,7 +14,7 @@ export default function DeleteTransactionModal() {
             onClose={onCloseModal}
             onConfirm={onDeleteTransaction}
             isLoading={isLoadingDelete}
-            title={t('transactions.delete.confirm').replace('{{name}}', modal.transaction?.name || '')}
+            title={t('transactions.delete.confirm', { name: modal.transaction?.name ?? '' })}
         />
     );
 }

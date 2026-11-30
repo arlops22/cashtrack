@@ -20,7 +20,7 @@ export default function TransactionsSummaryCard() {
                     {t('transactions.summary.date')}
                 </Typography>
                 <Typography variant="body-md" className="font-medium">
-                    {MONTHS[filters.month]}, {filters.year}
+                    {t(`months.${MONTHS[filters.month]}`)}, {filters.year}
                 </Typography>
             </div>
             <div className="flex items-center justify-between mb-4">

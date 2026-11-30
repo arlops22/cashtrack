@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
+import { useTranslation } from 'react-i18next';
 import {
     ColorArea,
     ColorField,
@@ -32,6 +33,7 @@ type TProps = {
 };
 
 export default function ColorPickerField(props: TProps) {
+    const { t } = useTranslation();
     const { value, onChange, swatches = DEFAULT_SWATCHES, className } = props;
 
     function toHsb(value: string): Color {
@@ -58,7 +60,7 @@ export default function ColorPickerField(props: TProps) {
             <PopoverPrimitive.Trigger asChild>
                 <Button size="md" variant="outlined" color="secondary" className={cn('px-2', className)}>
                     <ColorSwatch color={value} className="size-6 rounded-md" />
-                    <span>Select color</span>
+                    <span>{t('common.selectColor')}</span>
                 </Button>
             </PopoverPrimitive.Trigger>
 

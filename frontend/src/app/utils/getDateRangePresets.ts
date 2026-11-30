@@ -1,6 +1,8 @@
 import moment, { type Moment } from 'moment';
 import type { DateRange } from 'react-day-picker';
 
+import i18n from '../i18n';
+
 export type DateRangePresetId =
     | 'today'
     | 'yesterday'
@@ -18,17 +20,19 @@ export type DateRangePreset = {
     range: DateRange;
 };
 
-const PRESET_LABELS: Record<DateRangePresetId, string> = {
-    today: 'Today',
-    yesterday: 'Yesterday',
-    thisWeek: 'This week',
-    lastWeek: 'Last week',
-    lastTwoWeeks: 'Last two weeks',
-    thisMonth: 'This month',
-    lastMonth: 'Last month',
-    thisYear: 'This year',
-    lastYear: 'Last year',
-};
+const PRESET_IDS: DateRangePresetId[] = [
+    'today',
+    'yesterday',
+    'thisWeek',
+    'lastWeek',
+    'lastTwoWeeks',
+    'thisMonth',
+    'lastMonth',
+    'thisYear',
+    'lastYear',
+];
+
+const getPresetLabel = (id: DateRangePresetId) => i18n.t(`dateRange.presets.${id}`);
 
 const toRange = (from: Moment, to: Moment): DateRange => ({
     from: from.clone().startOf('day').toDate(),
@@ -58,13 +62,13 @@ function getPresetRanges(): Record<DateRangePresetId, DateRange> {
 export function getDateRangePresets(): DateRangePreset[] {
     const ranges = getPresetRanges();
 
-    return (Object.keys(PRESET_LABELS) as DateRangePresetId[]).map(id => ({
+    return PRESET_IDS.map(id => ({
         id,
-        label: PRESET_LABELS[id],
+        label: getPresetLabel(id),
         range: ranges[id],
     }));
 }
 
 export function getDateRangePreset(id: DateRangePresetId): DateRangePreset {
-    return { id, label: PRESET_LABELS[id], range: getPresetRanges()[id] };
+    return { id, label: getPresetLabel(id), range: getPresetRanges()[id] };
 }

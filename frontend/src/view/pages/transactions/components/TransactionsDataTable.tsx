@@ -25,7 +25,7 @@ export default function TransactionsDataTable() {
     const columns = [
         {
             id: 'name',
-            header: 'Name',
+            header: t('common.name'),
             className: 'lg:w-[300px]',
             cell: (row: Transaction) => (
                 <div>
@@ -38,7 +38,7 @@ export default function TransactionsDataTable() {
                     </Typography>
                     <div className="flex items-center gap-2 lg:hidden mt-2">
                         <Badge className="bg-teal-0 text-primary">{row.category ? row.category.name : '-'}</Badge>
-                        <Badge variant="ghost">{row.method}</Badge>
+                        <Badge variant="ghost">{t(`paymentMethods.${row.method}`)}</Badge>
                     </div>
                 </div>
             ),
@@ -46,7 +46,7 @@ export default function TransactionsDataTable() {
         {
             id: 'category',
             className: 'hidden lg:table-cell lg:w-[150px]',
-            header: 'Category',
+            header: t('common.category'),
             cell: (row: Transaction) => (
                 <Badge style={{ backgroundColor: row.category?.color }} className="text-white">
                     {row.category ? row.category.name : '-'}
@@ -55,13 +55,13 @@ export default function TransactionsDataTable() {
         },
         {
             id: 'payment',
-            header: 'Payment Method',
+            header: t('common.paymentMethod'),
             className: 'hidden lg:table-cell lg:w-[150px]',
-            cell: (row: Transaction) => <Badge variant="ghost">{row.method}</Badge>,
+            cell: (row: Transaction) => <Badge variant="ghost">{t(`paymentMethods.${row.method}`)}</Badge>,
         },
         {
             id: 'amount',
-            header: 'Amount',
+            header: t('common.amount'),
             className: 'lg:w-[100px]',
             cell: (row: Transaction) => (
                 <div className="flex items-center justify-end gap-2">

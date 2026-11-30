@@ -1,23 +1,25 @@
+import { useMemo } from 'react';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import type { Transaction } from '../../../../../../app/entities/Transaction';
 import { useTransaction } from '../../TransactionContext/useTransaction';
 import { useCreateTransaction, useUpdateTransaction } from '../../../../../../app/hooks/transactions';
 
-const required = (field: string) => `${field} must not be empty`;
+const createSchema = (t: TFunction) =>
+    z.object({
+        category: z.string().min(1, t('validation.categoryRequired')),
+        name: z.string().trim().min(1, t('validation.nameRequired')),
+        amount: z.number({ error: t('validation.amountRequired') }).positive(t('validation.amountPositive')),
+        createdAt: z.date({ error: t('validation.dateRequired') }),
+        type: z.enum(['INCOME', 'EXPENSE'], { error: t('validation.typeRequired') }),
+        method: z.enum(['CREDIT', 'DEBIT', 'PIX', 'CASH'], { error: t('validation.methodRequired') }),
+    });
 
-const schema = z.object({
-    category: z.string().min(1, required('Category')),
-    name: z.string().trim().min(1, required('Name')),
-    amount: z.number({ error: required('Amount') }).positive('Amount must be greater than zero'),
-    createdAt: z.date({ error: required('Date') }),
-    type: z.enum(['INCOME', 'EXPENSE'], { error: required('Type') }),
-    method: z.enum(['CREDIT', 'DEBIT', 'PIX', 'CASH'], { error: required('Payment method') }),
-});
-
-type TransactionSchema = z.infer<typeof schema>;
+type TransactionSchema = z.infer<ReturnType<typeof createSchema>>;
 
 interface Props {
     transaction?: Transaction;
@@ -26,7 +28,10 @@ interface Props {
 
 export function useTransactionFormController(props: Props) {
     const { transaction, onSuccess } = props;
+    const { t } = useTranslation();
     const { filters } = useTransaction();
+
+    const schema = useMemo(() => createSchema(t), [t]);
 
     const {
         register,

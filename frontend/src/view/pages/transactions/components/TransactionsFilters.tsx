@@ -43,29 +43,33 @@ export default function TransactionsFilters() {
                 />
             </div>
             <Carousel className="mb-8" selectedIndex={filters.month}>
-                {MONTHS.map((month, index) => (
-                    <div
-                        role="group"
-                        aria-roledescription="slide"
-                        data-slot="carousel-item"
-                        className="min-w-0 shrink-0 grow-0 basis-1/3 xl:basis-1/5 pl-4"
-                        key={`month-${index}`}
-                    >
-                        <Button
-                            onClick={() => setFilters(oldState => ({ ...oldState, month: MONTHS.indexOf(month) }))}
-                            className={cn(
-                                MONTHS[filters.month] === month ? 'bg-primary text-white' : '',
-                                'max-w-40 w-full transition-all cursor-pointer',
-                            )}
-                            disabled={MONTHS[filters.month] === month}
-                            size="md"
-                            variant="ghost"
-                            color="secondary"
+                {MONTHS.map((month, index) => {
+                    const label = t(`months.${month}`);
+
+                    return (
+                        <div
+                            role="group"
+                            aria-roledescription="slide"
+                            data-slot="carousel-item"
+                            className="min-w-0 shrink-0 grow-0 basis-1/3 xl:basis-1/5 pl-4"
+                            key={`month-${index}`}
                         >
-                            {width > 1280 ? month : month.slice(0, 3)}
-                        </Button>
-                    </div>
-                ))}
+                            <Button
+                                onClick={() => setFilters(oldState => ({ ...oldState, month: index }))}
+                                className={cn(
+                                    filters.month === index ? 'bg-primary text-white' : '',
+                                    'max-w-40 w-full transition-all cursor-pointer',
+                                )}
+                                disabled={filters.month === index}
+                                size="md"
+                                variant="ghost"
+                                color="secondary"
+                            >
+                                {width > 1280 ? label : label.slice(0, 3)}
+                            </Button>
+                        </div>
+                    );
+                })}
             </Carousel>
         </>
     );

@@ -1,28 +1,35 @@
+import { useMemo } from 'react';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import { useBankAccount } from '../../BankAccountContext/useBankAccount';
 import { useCreateBankAccount, useUpdateBankAccount } from '../../../../../../app/hooks/bank-accounts';
 
-const schema = z.object({
-    name: z.string().trim().min(1, 'Enter a valid account name'),
-    initialBalance: z.number().nonnegative(),
-    color: z.string().regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'Must be a valid hex color (e.g. #FF5733)'),
-    type: z.enum(['CHECKING', 'SAVING', 'INVESTMENT']),
-});
+const createSchema = (t: TFunction) =>
+    z.object({
+        name: z.string().trim().min(1, t('validation.accountName')),
+        initialBalance: z.number().nonnegative(),
+        color: z.string().regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, t('validation.invalidColor')),
+        type: z.enum(['CHECKING', 'SAVING', 'INVESTMENT']),
+    });
 
-type CategorySchema = z.infer<typeof schema>;
+type AccountSchema = z.infer<ReturnType<typeof createSchema>>;
 
 export function useAccountFormController() {
+    const { t } = useTranslation();
     const { modal, onCloseModal } = useBankAccount();
+
+    const schema = useMemo(() => createSchema(t), [t]);
 
     const {
         register,
         handleSubmit: hookFormSubmit,
         formState: { errors },
         control,
-    } = useForm<CategorySchema>({
+    } = useForm<AccountSchema>({
         values: {
             name: modal.account?.name ?? '',
             initialBalance: modal.account?.initialBalance ?? 0,

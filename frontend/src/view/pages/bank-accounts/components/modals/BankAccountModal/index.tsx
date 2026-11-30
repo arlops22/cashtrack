@@ -1,5 +1,8 @@
 import { Controller } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
+import { useTranslation } from 'react-i18next';
+
+import { getCurrencyInputFormat } from '../../../../../../app/utils';
 
 import { useAccountFormController } from './useAccountFormController';
 import { useBankAccount } from '../../BankAccountContext/useBankAccount';
@@ -11,6 +14,7 @@ import Select from '../../../../../components/Select';
 import ColorPickerField from '../../../../../components/ColorPickerField';
 
 export default function BankAccountModal() {
+    const { t } = useTranslation();
     const { modal, onCloseModal } = useBankAccount();
     const { handleSubmit, register, errors, isPending, control } = useAccountFormController();
 
@@ -18,12 +22,12 @@ export default function BankAccountModal() {
         <Modal
             open={modal.type === 'create' || modal.type === 'edit'}
             onClose={onCloseModal}
-            title={modal.account ? 'Edit account' : 'New account'}
+            title={modal.account ? t('bankAccounts.modal.editTitle') : t('bankAccounts.modal.createTitle')}
         >
             <form onSubmit={handleSubmit}>
                 <Input
                     type="text"
-                    placeholder="Name"
+                    placeholder={t('common.name')}
                     className="mb-4"
                     error={errors.name?.message}
                     {...register('name')}
@@ -33,21 +37,21 @@ export default function BankAccountModal() {
                     name="type"
                     render={({ field: { onChange, value, ...fieldProps } }) => (
                         <Select
-                            placeholder="Type"
+                            placeholder={t('common.type')}
                             className="mb-4"
                             error={errors.type?.message}
                             options={[
                                 {
                                     value: 'CHECKING',
-                                    label: 'Checking',
+                                    label: t('accountTypes.CHECKING'),
                                 },
                                 {
                                     value: 'INVESTMENT',
-                                    label: 'Investiment',
+                                    label: t('accountTypes.INVESTMENT'),
                                 },
                                 {
                                     value: 'SAVING',
-                                    label: 'Saving',
+                                    label: t('accountTypes.SAVING'),
                                 },
                             ]}
                             onChange={onChange}
@@ -64,13 +68,11 @@ export default function BankAccountModal() {
                         render={({ field }) => (
                             <NumericFormat
                                 className="mb-4"
-                                placeholder="Initial balance"
+                                placeholder={t('bankAccounts.modal.initialBalance')}
                                 customInput={Input}
                                 value={field.value}
                                 onValueChange={values => field.onChange(values.floatValue)}
-                                prefix="R$ "
-                                thousandSeparator="."
-                                decimalSeparator=","
+                                {...getCurrencyInputFormat()}
                                 decimalScale={2}
                                 fixedDecimalScale
                                 allowNegative={false}
@@ -88,7 +90,7 @@ export default function BankAccountModal() {
                 />
 
                 <Button isLoading={isPending} className="w-full" type="submit">
-                    Save account
+                    {t('bankAccounts.modal.submit')}
                 </Button>
             </form>
         </Modal>

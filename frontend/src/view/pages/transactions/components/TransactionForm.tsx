@@ -3,6 +3,7 @@ import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import type { Transaction } from '../../../../app/entities/Transaction';
+import { getCurrencyInputFormat } from '../../../../app/utils';
 import { useTransaction } from './TransactionContext/useTransaction';
 import { useTransactionFormController } from './modals/TransactionModal/useTransactionFormController';
 
@@ -41,9 +42,7 @@ export default function TransactionForm({ transaction, onSuccess }: TProps) {
                         className="mb-4"
                         placeholder={t('common.amount')}
                         customInput={Input}
-                        prefix="R$ "
-                        thousandSeparator="."
-                        decimalSeparator=","
+                        {...getCurrencyInputFormat()}
                         decimalScale={2}
                         fixedDecimalScale
                         allowNegative={false}

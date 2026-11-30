@@ -11,7 +11,10 @@
         "edit": "Edit",
         "delete": "Delete",
         "reset": "Reset",
-        "filters": "Filters"
+        "filters": "Filters",
+        "yes": "Yes",
+        "cancel": "Cancel",
+        "selectColor": "Select color"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -38,7 +41,8 @@
             "submit": "Create account",
             "emailInUse": "This email is already in use.",
             "error": "Unable to sign up. Please try again."
-        }
+        },
+        "sessionExpired": "Session expired!"
     },
     "dashboard": {
         "title": "Dashboard",
@@ -78,6 +82,11 @@
         },
         "delete": {
             "confirm": "Are you sure that you want to delete {{name}} account?"
+        },
+        "toast": {
+            "created": "Account successfully created!",
+            "updated": "Account successfully updated!",
+            "deleted": "Account successfully deleted!"
         }
     },
     "categories": {
@@ -94,6 +103,11 @@
         },
         "delete": {
             "confirm": "Are you sure that you want to delete {{name}} category?"
+        },
+        "toast": {
+            "created": "Category successfully created!",
+            "updated": "Category successfully updated!",
+            "deleted": "Category successfully deleted!"
         }
     },
     "transactions": {
@@ -140,6 +154,11 @@
         },
         "delete": {
             "confirm": "Are you sure that you want to delete {{name}} transaction?"
+        },
+        "toast": {
+            "created": "Transaction successfully created!",
+            "updated": "Transaction successfully updated!",
+            "deleted": "Transaction successfully deleted!"
         }
     },
     "transactionTypes": {

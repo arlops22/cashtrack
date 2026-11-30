@@ -31,14 +31,14 @@ export default function SignIn() {
                 </Typography>
                 <Input
                     type="email"
-                    placeholder="Email"
+                    placeholder={t('common.email')}
                     className="mb-4"
                     error={errors.email?.message}
                     {...register('email')}
                 />
                 <Input
                     type={isPasswordVisible ? 'text' : 'password'}
-                    placeholder="Password"
+                    placeholder={t('common.password')}
                     rightIconComponent={isPasswordVisible ? <Eye size={20} /> : <EyeClosed size={20} />}
                     onRightIconClick={() => setIsPasswordVisible(oldState => !oldState)}
                     error={errors.password?.message}

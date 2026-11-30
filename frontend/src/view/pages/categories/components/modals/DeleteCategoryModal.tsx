@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next';
+
 import { useCategory } from '../CategoryContext/useCategory';
 
 import ConfirmModal from '../../../../components/ConfirmModal';
 
 export default function DeleteCategoryModal() {
+    const { t } = useTranslation();
     const { modal, onCloseModal, onDeleteCategory, isLoadingDelete } = useCategory();
 
     return (
@@ -11,7 +14,7 @@ export default function DeleteCategoryModal() {
             onClose={onCloseModal}
             onConfirm={onDeleteCategory}
             isLoading={isLoadingDelete}
-            title={`Are you sure that you want to delete ${modal.category?.name} category?`}
+            title={t('categories.delete.confirm', { name: modal.category?.name ?? '' })}
         />
     );
 }

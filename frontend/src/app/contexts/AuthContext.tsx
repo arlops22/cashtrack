@@ -3,6 +3,7 @@ import { isAxiosError } from 'axios';
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
+import i18n from '../i18n';
 import { setUnauthorizedHandler } from '../services/http-client';
 import { localStorageKeys } from '../config/local-storage-keys';
 import { usersService } from '../services/usersService';
@@ -57,7 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     useEffect(
         () =>
             setUnauthorizedHandler(() => {
-                toast.error('Session expired!', { id: 'session-expired' });
+                toast.error(i18n.t('auth.sessionExpired'), { id: 'session-expired' });
                 signOut();
             }),
         [signOut],

@@ -1,22 +1,29 @@
+import { useMemo } from 'react';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import { useAuth } from '../../../../app/hooks/useAuth';
 import { authService } from '../../../../app/services/authService';
 
-const schema = z.object({
-    email: z.email('Enter a valid email address'),
-    password: z.string().nonempty('Enter your password'),
-});
+const createSchema = (t: TFunction) =>
+    z.object({
+        email: z.email(t('validation.invalidEmail')),
+        password: z.string().nonempty(t('validation.passwordRequired')),
+    });
 
-type SignInSchema = z.infer<typeof schema>;
+type SignInSchema = z.infer<ReturnType<typeof createSchema>>;
 
 export function useSignInController() {
+    const { t } = useTranslation();
     const { signIn } = useAuth();
+
+    const schema = useMemo(() => createSchema(t), [t]);
 
     const {
         register,
@@ -32,7 +39,7 @@ export function useSignInController() {
         onError: error => {
             const isInvalidCredentials = isAxiosError(error) && error.response?.status === 401;
 
-            toast.error(isInvalidCredentials ? 'Invalid Credentials!' : 'Unable to sign in. Please try again.');
+            toast.error(isInvalidCredentials ? t('auth.signIn.invalidCredentials') : t('auth.signIn.error'));
         },
     });
 

@@ -1,19 +1,26 @@
+import { useMemo } from 'react';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import { useCreateCategory, useUpdateCategory } from '../../../../../../app/hooks/categories';
 import { useCategory } from '../../CategoryContext/useCategory';
 
-const schema = z.object({
-    name: z.string().trim().min(1, 'Enter a valid category name'),
-    color: z.string().regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'Must be a valid hex color (e.g. #FF5733)'),
-});
+const createSchema = (t: TFunction) =>
+    z.object({
+        name: z.string().trim().min(1, t('validation.categoryName')),
+        color: z.string().regex(/^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, t('validation.invalidColor')),
+    });
 
-type CategorySchema = z.infer<typeof schema>;
+type CategorySchema = z.infer<ReturnType<typeof createSchema>>;
 
 export function useCategoryFormController() {
+    const { t } = useTranslation();
     const { modal, onCloseModal } = useCategory();
+
+    const schema = useMemo(() => createSchema(t), [t]);
 
     const {
         register,

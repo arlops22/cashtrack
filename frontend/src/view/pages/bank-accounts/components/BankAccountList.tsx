@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import { useBankAccount } from './BankAccountContext/useBankAccount';
 
 import { Skeleton } from '../../../components/ui/Skeleton';
@@ -5,15 +7,16 @@ import EmptyList from '../../../components/EmptyList';
 import BankAccountCard from './BankAccountCard';
 
 export default function BankAccountList() {
+    const { t } = useTranslation();
     const { bankAccounts, isLoadingAccounts, onOpenCreateModal, onOpenDeleteModal, onOpenEditModal } = useBankAccount();
 
     const wrapperClass = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3';
 
     const emptyData = (
         <EmptyList
-            title="No accounts yet"
-            description="Create your first bank account to start organizing your expenses"
-            actionLabel="Add account"
+            title={t('bankAccounts.empty.title')}
+            description={t('bankAccounts.empty.description')}
+            actionLabel={t('bankAccounts.add')}
             onClickAction={onOpenCreateModal}
         />
     );
