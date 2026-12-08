@@ -29,9 +29,13 @@ export class ServerSetup {
     }
 
     private initMiddlewares() {
+        const allowedOrigins = (process.env['CORS_ORIGINS'] ?? 'http://localhost:3000')
+            .split(',')
+            .map(origin => origin.trim());
+
         this.app.use(
             cors({
-                origin: ' *',
+                origin: allowedOrigins,
             }),
         );
         this.app.use(express.json());
