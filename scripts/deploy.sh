@@ -83,6 +83,50 @@ deploy_backend() {
         -d '{"email":"smoke-test@example.com","password":"invalid"}'
 }
 
+# ---------- Frontend ----------
+deploy_frontend() {
+    cd "$ROOT_DIR/frontend"
+
+    log "Installing frontend dependencies (npm ci)"
+    npm ci
+
+    log "Building frontend (VITE_API_URL=$API_URL)"
+    VITE_API_URL="$API_URL" npm run build
+
+    # The API URL is embedded at build time: make sure it is really there.
+    grep -lq "${API_URL#https://}" dist/assets/*.js \
+        || fail "API URL was not found in the build output."
+
+    # The JS bundle referenced by this build (its name contains a content hash).
+    local bundle
+    bundle="$(grep -o 'assets/index-[^"]*\.js' dist/index.html | head -n 1)"
+    [ -n "$bundle" ] || fail "Could not find the JS bundle in dist/index.html."
+    echo "OK: build references $bundle"
+
+    # Order matters: hashed assets first, index.html last,
+    # so the site is never pointing to files that are not uploaded yet.
+    log "Uploading hashed assets (cached for 1 year)"
+    aws s3 sync dist/assets "s3://$WEB_BUCKET/assets" \
+        --size-only \
+        --cache-control "public,max-age=31536000,immutable"
+
+    log "Uploading index.html and other files (no-cache)"
+    aws s3 sync dist "s3://$WEB_BUCKET" \
+        --exclude "assets/*" \
+        --cache-control "no-cache"
+
+    cd "$ROOT_DIR"
+
+    log "Smoke testing web"
+    expect_status 200 "GET / (index.html)" "$WEB_URL/"
+    expect_status 200 "GET /dashboard (SPA fallback)" "$WEB_URL/dashboard"
+
+    # The site must be serving the bundle we just built (the new version is live).
+    curl -s --max-time 20 "$WEB_URL/" | grep -q "$bundle" \
+        || fail "The live site is not serving $bundle yet."
+    echo "OK: live site serves $bundle"
+}
+
 # ---------- Entry point ----------
 main() {
     local target="${1:-}"
@@ -96,9 +140,9 @@ main() {
 
     case "$target" in
         backend)  deploy_backend ;;
-        frontend) echo "(frontend deploy will be implemented in the next step)" ;;
+        frontend) deploy_frontend ;;
         all)      deploy_backend
-                  echo "(frontend deploy will be implemented in the next step)" ;;
+                  deploy_frontend ;;
     esac
 
     log "Deploy finished successfully"
