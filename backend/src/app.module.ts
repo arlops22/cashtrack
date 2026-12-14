@@ -3,6 +3,7 @@ import { PrismaClient } from '../prisma/generated/prisma/client';
 import { AuthModule } from './modules/auth/auth.module';
 import { BankAccountsModule } from './modules/bank-accounts/bank-accounts.module';
 import { CategoriesModule } from './modules/categories/categories.module';
+import { ImportsModule } from './modules/imports/imports.module';
 import { TransactionsModule } from './modules/transactions/transactions.module';
 import { UsersModule } from './modules/users/users.module';
 
@@ -12,6 +13,7 @@ export class AppModule {
     public readonly bankAccountsRoutes;
     public readonly categoriesRoutes;
     public readonly transactionsRoutes;
+    public readonly importsRoutes;
 
     constructor(
         private readonly prisma: PrismaClient,
@@ -22,5 +24,6 @@ export class AppModule {
         this.transactionsRoutes = new TransactionsModule(this.prisma).routes;
         this.bankAccountsRoutes = new BankAccountsModule(this.prisma, this.transactionsRoutes).routes;
         this.categoriesRoutes = new CategoriesModule(this.prisma).routes;
+        this.importsRoutes = new ImportsModule().routes;
     }
 }
