@@ -24,12 +24,14 @@
         "test:integration": "npm run test:integration:migrate && npm run test:integration:run"
     },
     "dependencies": {
+        "@google/genai": "^3.10.0",
         "@prisma/adapter-pg": "^7.10.0",
         "@prisma/client": "^7.10.0",
         "@types/jest": "^30.0.0",
         "@types/supertest": "^7.2.1",
         "bcrypt": "^6.0.0",
         "cors": "^2.8.6",
+        "csv-parse": "^7.0.3",
         "dotenv": "^17.4.2",
         "express": "^5.2.1",
         "jsonwebtoken": "^9.0.3",

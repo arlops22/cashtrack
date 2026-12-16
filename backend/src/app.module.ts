@@ -24,6 +24,6 @@ export class AppModule {
         this.transactionsRoutes = new TransactionsModule(this.prisma).routes;
         this.bankAccountsRoutes = new BankAccountsModule(this.prisma, this.transactionsRoutes).routes;
         this.categoriesRoutes = new CategoriesModule(this.prisma).routes;
-        this.importsRoutes = new ImportsModule().routes;
+        this.importsRoutes = new ImportsModule(this.prisma).routes;
     }
 }
