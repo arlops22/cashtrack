@@ -18,10 +18,11 @@ export class ServerSetup {
         private port: string = '8000',
         private readonly prisma: PrismaClient,
         private readonly jwtSecret: string,
+        private readonly aiApiKey: string,
     ) {
         this.app = express();
         this.jwtService = new JwtService(this.jwtSecret);
-        this.appModule = new AppModule(this.prisma, this.jwtSecret);
+        this.appModule = new AppModule(this.prisma, this.jwtSecret, this.aiApiKey);
 
         this.initMiddlewares();
         this.initRoutes();

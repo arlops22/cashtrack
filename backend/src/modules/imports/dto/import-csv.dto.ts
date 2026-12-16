@@ -1,14 +1,25 @@
 import * as z from 'zod';
 
-export const importRowSchema = z.object({
-    title: z.string().nonempty('Must not be empty'),
-    date: z.coerce.date(),
-    amount: z
-        .string()
-        .nonempty('Must not be empty')
-        .transform(value => Number(value.replace(/\./g, '').replace(',', '.')))
-        .pipe(z.number('Invalid amount').nonnegative('Must not be negative')),
-});
+import { TransactionTypeEnum } from '../../transactions/enum/transaction-type';
+import { PaymentMethodEnum } from '../../transactions/enum/payment-method';
+
+export const importRowSchema = z
+    .object({
+        title: z.string().nonempty('Must not be empty'),
+        date: z.coerce.date(),
+        amount: z
+            .string()
+            .nonempty('Must not be empty')
+            .transform(value => Number(value.replace(/\./g, '').replace(',', '.')))
+            .pipe(z.number('Invalid amount').nonnegative('Must not be negative')),
+    })
+    .transform(row => ({
+        name: row.title,
+        amount: row.amount,
+        createdAt: row.date,
+        type: TransactionTypeEnum.EXPENSE,
+        method: PaymentMethodEnum.CREDIT,
+    }));
 
 export const importCsvSchema = z
     .array(importRowSchema)

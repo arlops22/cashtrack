@@ -2,12 +2,12 @@ import { CsvError, parse } from 'csv-parse/sync';
 
 import { ValidationError } from '../../shared/errors';
 import { ICategoriesRepository } from '../categories/interface/categories-repository';
-import { ISuggesterStategy } from './interface/import-suggester.interface';
-import { importCsvSchema, ImportRowDto } from './dto/import-csv.dto';
+import { ISuggesterSrtategy } from './interface/import-suggester.interface';
+import { importCsvSchema } from './dto';
 
 export class ImportsService {
     constructor(
-        private readonly aiSuggester: ISuggesterStategy,
+        private readonly aiSuggester: ISuggesterSrtategy,
         private readonly categoryRepo: ICategoriesRepository,
     ) {}
 
@@ -20,7 +20,7 @@ export class ImportsService {
         return this.aiSuggester.suggest(result, categories);
     }
 
-    private parseCsv(file: Buffer<ArrayBufferLike>): ImportRowDto[] {
+    private parseCsv(file: Buffer<ArrayBufferLike>): unknown[] {
         try {
             return parse(file, {
                 columns: true,
@@ -37,7 +37,7 @@ export class ImportsService {
         }
     }
 
-    private validateRows(records: ImportRowDto[]) {
+    private validateRows(records: unknown[]) {
         const parsed = importCsvSchema.safeParse(records);
 
         if (parsed.success) return parsed.data;

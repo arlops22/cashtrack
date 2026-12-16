@@ -9,9 +9,12 @@ import { ImportsService } from './imports.service';
 export class ImportsModule {
     public readonly routes: ImportsRoutes;
 
-    constructor(private readonly prisma: PrismaClient) {
+    constructor(
+        private readonly prisma: PrismaClient,
+        private readonly aiApiKey: string,
+    ) {
         const categoriesRepo = new CategoriesRepository(this.prisma);
-        const aiSuggester = new GeminiSuggester();
+        const aiSuggester = new GeminiSuggester(this.aiApiKey);
         const service = new ImportsService(aiSuggester, categoriesRepo);
         const controller = new ImportsController(service);
         this.routes = new ImportsRoutes(controller);

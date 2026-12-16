@@ -18,12 +18,13 @@ export class AppModule {
     constructor(
         private readonly prisma: PrismaClient,
         private readonly jwtSecret: string,
+        private readonly aiApiKey: string,
     ) {
         this.authRoutes = new AuthModule(this.prisma, this.jwtSecret).routes;
         this.usersRoutes = new UsersModule(this.prisma).routes;
         this.transactionsRoutes = new TransactionsModule(this.prisma).routes;
         this.bankAccountsRoutes = new BankAccountsModule(this.prisma, this.transactionsRoutes).routes;
         this.categoriesRoutes = new CategoriesModule(this.prisma).routes;
-        this.importsRoutes = new ImportsModule(this.prisma).routes;
+        this.importsRoutes = new ImportsModule(this.prisma, this.aiApiKey).routes;
     }
 }
