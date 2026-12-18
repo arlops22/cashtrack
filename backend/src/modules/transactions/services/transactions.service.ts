@@ -3,13 +3,13 @@ import {
     TransactionListQueryDto,
     TransactionMetricsFilterQueryDto,
     UpdateTransactionDto,
-} from './dto';
-import { ITransactionsRepository } from './interface/transactions-repository';
-import { IBankAccountsRepository } from '../bank-accounts/interfaces/bank-accounts-repo';
-import { CategoryOwnershipService } from '../categories/services/category-ownership.service';
-import { BankAccountOwnershipService } from '../bank-accounts/services/bank-account-ownership.service';
-import { NotFoundError } from '../../shared/errors';
-import { TransactionType } from './enum/transaction-type';
+} from '../dto';
+import { ITransactionsRepository } from '../interface/transactions-repository';
+import { IBankAccountsRepository } from '../../bank-accounts/interfaces/bank-accounts-repo';
+import { CategoryOwnershipService } from '../../categories/services/category-ownership.service';
+import { BankAccountOwnershipService } from '../../bank-accounts/services/bank-account-ownership.service';
+import { NotFoundError } from '../../../shared/errors';
+import { Transaction } from '../../../shared/entities';
 
 export class TransactionsService {
     constructor(
@@ -62,8 +62,8 @@ export class TransactionsService {
 
         const transaction = await this.transactionsRepo.update(updateDto, transactionId, bankAccountId);
         const balanceDelta =
-            this.signedAmount(transaction.type, transaction.amount) -
-            this.signedAmount(oldTransaction.type, oldTransaction.amount);
+            Transaction.signedAmount(transaction.type, transaction.amount) -
+            Transaction.signedAmount(oldTransaction.type, oldTransaction.amount);
 
         if (balanceDelta !== 0) {
             await this.bankAccountsRepo.incrementBalance(bankAccountId, balanceDelta);
@@ -128,9 +128,5 @@ export class TransactionsService {
             categoryId && this.categoryOwnershipService.validate(categoryId, userId),
             transactionId && this.validateTransactionOwnership(transactionId, bankAccountId),
         ]);
-    }
-
-    private signedAmount(type: TransactionType, amount: number) {
-        return type === 'INCOME' ? amount : -amount;
     }
 }

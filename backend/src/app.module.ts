@@ -20,11 +20,21 @@ export class AppModule {
         private readonly jwtSecret: string,
         private readonly aiApiKey: string,
     ) {
+        const transactionsModule = new TransactionsModule(this.prisma);
+
         this.authRoutes = new AuthModule(this.prisma, this.jwtSecret).routes;
         this.usersRoutes = new UsersModule(this.prisma).routes;
-        this.transactionsRoutes = new TransactionsModule(this.prisma).routes;
-        this.bankAccountsRoutes = new BankAccountsModule(this.prisma, this.transactionsRoutes).routes;
+        this.transactionsRoutes = transactionsModule.routes;
+        this.importsRoutes = new ImportsModule(
+            this.prisma,
+            this.aiApiKey,
+            transactionsModule.createManyTransactionsService,
+        ).routes;
+        this.bankAccountsRoutes = new BankAccountsModule(
+            this.prisma,
+            this.transactionsRoutes,
+            this.importsRoutes,
+        ).routes;
         this.categoriesRoutes = new CategoriesModule(this.prisma).routes;
-        this.importsRoutes = new ImportsModule(this.prisma, this.aiApiKey).routes;
     }
 }

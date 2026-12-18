@@ -3,13 +3,23 @@ import { CsvError, parse } from 'csv-parse/sync';
 import { ValidationError } from '../../shared/errors';
 import { ICategoriesRepository } from '../categories/interface/categories-repository';
 import { ISuggesterSrtategy } from './interface/import-suggester.interface';
-import { importCsvSchema } from './dto';
+import { ConfirmImportDto, importCsvSchema } from './dto';
+import { CreateManyTransactionsService } from '../transactions/services/create-many-transactions.service';
 
 export class ImportsService {
     constructor(
         private readonly aiSuggester: ISuggesterSrtategy,
         private readonly categoryRepo: ICategoriesRepository,
+        private readonly createManyTransactionsService: CreateManyTransactionsService,
     ) {}
+
+    confirm(payload: ConfirmImportDto, bankAccountId: number, userId: number) {
+        return this.createManyTransactionsService.createMany(
+            payload.transactions.map(item => ({ ...item, isFavorite: false })),
+            bankAccountId,
+            userId,
+        );
+    }
 
     async getTransactionsPreview(file: Buffer<ArrayBufferLike>, userId: number) {
         const categories = await this.categoryRepo.findMany(userId);

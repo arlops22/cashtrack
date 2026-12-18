@@ -9,6 +9,7 @@ import { CategoryMonthSummary, MonthlyIncomeExpense, TransactionTotals } from '.
 
 export interface ITransactionsRepository {
     create(createDto: CreateTransactionDto, bankAccountId: number): Promise<Transaction>;
+    createMany(createDto: CreateTransactionDto[], bankAccountId: number): Promise<{ count: number }>;
     findMany(filters: TransactionListQueryDto, bankAccountId: number): Promise<Transaction[]>;
     findFirst(transactionId: number, bankAccountId: number): Promise<Transaction | null>;
     getTotals(filters: TransactionMetricsFilterQueryDto, bankAccountId: number): Promise<TransactionTotals>;

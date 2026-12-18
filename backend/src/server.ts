@@ -53,7 +53,6 @@ export class ServerSetup {
         this.app.use('/me', authenticate(this.jwtService), this.appModule.usersRoutes.router);
         this.app.use('/bank-accounts', authenticate(this.jwtService), this.appModule.bankAccountsRoutes.router);
         this.app.use('/categories', authenticate(this.jwtService), this.appModule.categoriesRoutes.router);
-        this.app.use('/imports', authenticate(this.jwtService), this.appModule.importsRoutes.router);
     }
 
     private initErrorHandler() {

@@ -20,6 +20,16 @@ export class ImportsController {
         if (!userId) throw new UnauthorizedError();
 
         const response = await this.service.getTransactionsPreview(req.file.buffer, userId);
-        return res.status(200).send({ response });
+        return res.status(200).send(response);
+    }
+
+    async confirm(req: Request, res: Response) {
+        const { userId } = req;
+        const { bankAccountId } = req.params;
+
+        if (!userId) throw new UnauthorizedError();
+
+        const response = await this.service.confirm(req.body, Number(bankAccountId), userId);
+        return res.status(201).send(response);
     }
 }

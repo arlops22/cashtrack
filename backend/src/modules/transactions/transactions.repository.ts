@@ -1,5 +1,6 @@
 import { PrismaClient } from '../../../prisma/generated/prisma/client';
 
+import { transactionContext } from '../../shared/database/transaction-context';
 import { Transaction } from '../../shared/entities/transaction.entity';
 import {
     CreateTransactionDto,
@@ -18,10 +19,14 @@ import { ITransactionsRepository } from './interface/transactions-repository';
 export class TransactionsRepository implements ITransactionsRepository {
     constructor(private readonly prisma: PrismaClient) {}
 
+    private get db() {
+        return transactionContext.getStore() ?? this.prisma;
+    }
+
     create(createDto: CreateTransactionDto, bankAccountId: number): Promise<Transaction> {
         const { name, method, type, createdAt, amount, categoryId, isFavorite } = createDto;
 
-        return this.prisma.transaction.create({
+        return this.db.transaction.create({
             data: {
                 name,
                 amount,
@@ -44,6 +49,12 @@ export class TransactionsRepository implements ITransactionsRepository {
         });
     }
 
+    createMany(createDto: CreateTransactionDto[], bankAccountId: number): Promise<{ count: number }> {
+        return this.db.transaction.createMany({
+            data: createDto.map(dto => ({ ...dto, isFavorite: false, bankAccountId })),
+        });
+    }
+
     findMany(filters: TransactionListQueryDto, bankAccountId: number): Promise<Transaction[]> {
         const { type, method, category, isFavorite, month, year } = filters;
 
@@ -51,7 +62,7 @@ export class TransactionsRepository implements ITransactionsRepository {
         const yearFilter = year ?? today.getFullYear();
         const monthFilter = month ?? today.getMonth();
 
-        return this.prisma.transaction.findMany({
+        return this.db.transaction.findMany({
             where: {
                 bankAccountId,
                 type,
@@ -86,7 +97,7 @@ export class TransactionsRepository implements ITransactionsRepository {
     }
 
     findFirst(transactionId: number, bankAccountId: number): Promise<Transaction | null> {
-        return this.prisma.transaction.findFirst({
+        return this.db.transaction.findFirst({
             where: { id: transactionId, bankAccountId },
         });
     }
@@ -94,7 +105,7 @@ export class TransactionsRepository implements ITransactionsRepository {
     update(updateDto: UpdateTransactionDto, transactionId: number, bankAccountId: number): Promise<Transaction> {
         const { name, method, type, createdAt, amount, categoryId, isFavorite } = updateDto;
 
-        return this.prisma.transaction.update({
+        return this.db.transaction.update({
             where: { id: transactionId },
             data: {
                 name,
@@ -119,7 +130,7 @@ export class TransactionsRepository implements ITransactionsRepository {
     }
 
     delete(transactionId: number): Promise<Transaction> {
-        return this.prisma.transaction.delete({
+        return this.db.transaction.delete({
             where: { id: transactionId },
         });
     }
@@ -129,7 +140,7 @@ export class TransactionsRepository implements ITransactionsRepository {
 
         const now = new Date();
 
-        const result = await this.prisma.transaction.groupBy({
+        const result = await this.db.transaction.groupBy({
             by: ['type'],
             where: {
                 bankAccountId,
@@ -159,7 +170,7 @@ export class TransactionsRepository implements ITransactionsRepository {
 
         const now = new Date();
 
-        return this.prisma.$queryRaw<CategoryMonthSummary[]>`
+        return this.db.$queryRaw<CategoryMonthSummary[]>`
             SELECT
                 t."fk_category_id" as "categoryId",
                 c."name" as "categoryName",
@@ -186,7 +197,7 @@ export class TransactionsRepository implements ITransactionsRepository {
 
         const now = new Date();
 
-        const result = await this.prisma.$queryRaw<{ month: Date; expense: number; income: number }[]>`
+        const result = await this.db.$queryRaw<{ month: Date; expense: number; income: number }[]>`
             SELECT
                 date_trunc('month', t."createdAt") as "month",
                 SUM(t.amount) FILTER (WHERE t."type" = ${TransactionTypeEnum.EXPENSE}) as "expense",

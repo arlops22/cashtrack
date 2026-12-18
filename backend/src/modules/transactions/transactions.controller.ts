@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 
-import { TransactionsService } from './transactions.service';
+import { TransactionsService } from './services/transactions.service';
 import * as listPresenter from './presenters/list-transactions.presenter';
 
 export class TransactionsController {

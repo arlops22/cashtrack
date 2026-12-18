@@ -3,11 +3,13 @@ import { validate } from '../../shared/middlewares/validate.middleware';
 import { BankAccountsController } from './bank-accounts.controller';
 import { bankAccountIdParamSchema, createBankAccountDtoSchema, updateBankAccountDtoSchema } from './dto';
 import { TransactionsRoutes } from '../transactions/transactions.routes';
+import { ImportsRoutes } from '../imports/imports.routes';
 
 export class BankAccountsRoutes extends BaseRoutes {
     constructor(
         private readonly bankAccountsController: BankAccountsController,
         private readonly transactionsRoutes: TransactionsRoutes,
+        private readonly importsRoutes: ImportsRoutes,
     ) {
         super();
         this.initializeRoutes();
@@ -34,6 +36,11 @@ export class BankAccountsRoutes extends BaseRoutes {
             '/:bankAccountId/transactions',
             validate('params', bankAccountIdParamSchema),
             this.transactionsRoutes.router,
+        );
+        this.router.use(
+            '/:bankAccountId/imports',
+            validate('params', bankAccountIdParamSchema),
+            this.importsRoutes.router,
         );
     }
 }

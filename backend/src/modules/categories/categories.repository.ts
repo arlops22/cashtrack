@@ -40,6 +40,12 @@ export class CategoriesRepository implements ICategoriesRepository {
         });
     }
 
+    countByIds(categoryIds: number[], userId: number): Promise<number> {
+        return this.prisma.category.count({
+            where: { id: { in: categoryIds }, userId },
+        });
+    }
+
     update(updateDto: UpdateCategoryDto, categoryId: number): Promise<Category> {
         const { name, color } = updateDto;
 
