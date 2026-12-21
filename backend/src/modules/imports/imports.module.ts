@@ -1,12 +1,7 @@
 import { PrismaClient } from '../../../prisma/generated/prisma/client';
-import { PrismaTransactionManager } from '../../shared/database/transaction-manager';
-import { BankAccountsRepository } from '../bank-accounts/bank-accounts.repository';
-import { BankAccountOwnershipService } from '../bank-accounts/services/bank-account-ownership.service';
 
 import { CategoriesRepository } from '../categories/categories.repository';
-import { CategoryOwnershipService } from '../categories/services/category-ownership.service';
 import { CreateManyTransactionsService } from '../transactions/services/create-many-transactions.service';
-import { TransactionsRepository } from '../transactions/transactions.repository';
 import { GeminiSuggester } from './gemini-suggester.strategy';
 import { ImportsController } from './imports.controller';
 import { ImportsRoutes } from './imports.routes';
