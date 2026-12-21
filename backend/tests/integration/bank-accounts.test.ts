@@ -53,7 +53,7 @@ describe('Bank Accounts Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid body');
+            expect(body.error).toBe('Validation failed');
             expect(body.details).toBeDefined();
         });
 
@@ -99,7 +99,7 @@ describe('Bank Accounts Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid body');
+            expect(body.error).toBe('Validation failed');
             expect(body.details).toBeDefined();
         });
 
@@ -114,7 +114,7 @@ describe('Bank Accounts Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid params');
+            expect(body.error).toBe('Validation failed');
         });
 
         it('should return not found error when the user is not the owner of the provided bank account', async () => {
@@ -191,7 +191,7 @@ describe('Bank Accounts Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid params');
+            expect(body.error).toBe('Validation failed');
         });
 
         it('should delete the bank account transactions (cascade)', async () => {

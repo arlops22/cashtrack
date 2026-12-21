@@ -72,7 +72,7 @@ describe('Categories Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid body');
+            expect(body.error).toBe('Validation failed');
         });
 
         it('should return unauthorized when no token is provided', async () => {
@@ -113,7 +113,7 @@ describe('Categories Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid body');
+            expect(body.error).toBe('Validation failed');
         });
 
         it('should return not found error when the user is not the owner of the provided category', async () => {
@@ -143,7 +143,7 @@ describe('Categories Module', () => {
                 .set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid params');
+            expect(body.error).toBe('Validation failed');
         });
 
         it('should return unauthorized when no token is provided', async () => {
@@ -186,7 +186,7 @@ describe('Categories Module', () => {
             const { status, body } = await request(server).delete('/categories/abc').set('Authorization', authHeader);
 
             expect(status).toBe(400);
-            expect(body.error).toBe('Invalid params');
+            expect(body.error).toBe('Validation failed');
         });
 
         it('should return unauthorized when no token is provided', async () => {
