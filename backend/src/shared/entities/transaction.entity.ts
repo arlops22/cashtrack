@@ -13,4 +13,8 @@ export class Transaction {
         public method: PaymentMethod,
         public category?: Category | null,
     ) {}
+
+    static signedAmount(type: TransactionType, amount: number): number {
+        return type === 'INCOME' ? amount : -amount;
+    }
 }
