@@ -9,9 +9,9 @@ export type MonthlySummary = {
 
 export type ByCategorySummary = {
     month: string;
-    categoryId: number;
-    categoryName: string;
-    categoryColor: string;
+    categoryId: number | null;
+    categoryName: string | null;
+    categoryColor: string | null;
     totalAmount: number;
 };
 

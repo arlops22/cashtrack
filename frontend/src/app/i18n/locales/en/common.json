@@ -14,7 +14,10 @@
         "filters": "Filters",
         "yes": "Yes",
         "cancel": "Cancel",
-        "selectColor": "Select color"
+        "selectColor": "Select color",
+        "date": "Date",
+        "noCategory": "No category",
+        "add": "Add"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -87,7 +90,8 @@
             "created": "Account successfully created!",
             "updated": "Account successfully updated!",
             "deleted": "Account successfully deleted!"
-        }
+        },
+        "titleShort": "Accounts"
     },
     "categories": {
         "title": "My Categories",
@@ -108,7 +112,8 @@
             "created": "Category successfully created!",
             "updated": "Category successfully updated!",
             "deleted": "Category successfully deleted!"
-        }
+        },
+        "titleShort": "Categories"
     },
     "transactions": {
         "title": "Transactions",
@@ -214,7 +219,6 @@
         "categoryName": "Enter a valid category name",
         "invalidColor": "Must be a valid hex color (e.g. #FF5733)",
         "nameRequired": "Name must not be empty",
-        "categoryRequired": "Category must not be empty",
         "amountRequired": "Amount must not be empty",
         "amountPositive": "Amount must be greater than zero",
         "dateRequired": "Date must not be empty",
@@ -222,5 +226,39 @@
         "methodRequired": "Payment method must not be empty",
         "yearRequired": "Year must not be empty",
         "invalidYear": "Invalid year"
+    },
+    "imports": {
+        "button": "Import Expenses",
+        "upload": {
+            "title": "Import expenses",
+            "description": "Upload a CSV file with the expenses from your statement. We will suggest a category for each one automatically, and you can review everything before confirming.",
+            "account": "Account",
+            "columns": "The CSV must have a header row with the columns \"title\", \"amount\" and \"date\".",
+            "proceed": "Continue",
+            "loading": "Categorizing your expenses… this may take a few seconds."
+        },
+        "dropzone": {
+            "idle": "Drag the CSV here or click to select",
+            "drop": "Drop the file here",
+            "hint": "Only .csv files (up to 5 MB)",
+            "invalidType": "Only .csv files are accepted",
+            "remove": "Remove file"
+        },
+        "review": {
+            "title": "Review expenses",
+            "count_one": "{{count}} expense",
+            "count_other": "{{count}} expenses",
+            "total": "Total",
+            "confirm": "Confirm import"
+        },
+        "errors": {
+            "row": "Row {{row}}",
+            "file": "File",
+            "aiUnavailable": "Failed to categorize the expenses. Please try again in a few minutes.",
+            "generic": "Could not process the file. Please try again."
+        },
+        "toast": {
+            "confirmed": "Expenses imported successfully!"
+        }
     }
 }

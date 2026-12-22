@@ -5,13 +5,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
+import { NO_CATEGORY } from '../../../../../../app/config/constants';
 import type { Transaction } from '../../../../../../app/entities/Transaction';
 import { useTransaction } from '../../TransactionContext/useTransaction';
 import { useCreateTransaction, useUpdateTransaction } from '../../../../../../app/hooks/transactions';
 
 const createSchema = (t: TFunction) =>
     z.object({
-        category: z.string().min(1, t('validation.categoryRequired')),
+        category: z.string(),
         name: z.string().trim().min(1, t('validation.nameRequired')),
         amount: z.number({ error: t('validation.amountRequired') }).positive(t('validation.amountPositive')),
         createdAt: z.date({ error: t('validation.dateRequired') }),
@@ -40,7 +41,7 @@ export function useTransactionFormController(props: Props) {
         control,
     } = useForm<TransactionSchema>({
         defaultValues: {
-            category: transaction?.category?.id.toString() ?? '',
+            category: transaction ? (transaction.category?.id.toString() ?? NO_CATEGORY) : '',
             name: transaction?.name ?? '',
             amount: transaction?.amount,
             createdAt: transaction ? new Date(transaction.createdAt) : undefined,
@@ -56,13 +57,14 @@ export function useTransactionFormController(props: Props) {
 
     const handleSubmit = hookFormSubmit(data => {
         const { category, ...params } = data;
+        const categoryId = !category || category === NO_CATEGORY ? null : Number(category);
         if (transaction) {
             updateTransaction(
                 {
                     ...params,
                     id: transaction.id,
                     bankAccountId: Number(filters.account),
-                    categoryId: Number(category),
+                    categoryId,
                     createdAt: data.createdAt.toISOString(),
                 },
                 { onSuccess },
@@ -72,7 +74,7 @@ export function useTransactionFormController(props: Props) {
                 {
                     ...params,
                     bankAccountId: Number(filters.account),
-                    categoryId: Number(category),
+                    categoryId,
                     createdAt: data.createdAt.toISOString(),
                 },
                 { onSuccess },

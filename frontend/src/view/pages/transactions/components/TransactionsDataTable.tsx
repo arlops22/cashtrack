@@ -36,8 +36,12 @@ export default function TransactionsDataTable() {
                     >
                         {row.name}
                     </Typography>
-                    <div className="flex items-center gap-2 lg:hidden mt-2">
-                        <Badge className="bg-teal-0 text-primary">{row.category ? row.category.name : '-'}</Badge>
+                    <div className="flex items-center gap-2 flex-wrap lg:hidden mt-2">
+                        {row.category ? (
+                            <Badge className="bg-teal-0 text-primary">{row.category.name}</Badge>
+                        ) : (
+                            <Badge variant="ghost">{t('common.noCategory')}</Badge>
+                        )}
                         <Badge variant="ghost">{t(`paymentMethods.${row.method}`)}</Badge>
                     </div>
                 </div>
@@ -47,11 +51,14 @@ export default function TransactionsDataTable() {
             id: 'category',
             className: 'hidden lg:table-cell lg:w-[150px]',
             header: t('common.category'),
-            cell: (row: Transaction) => (
-                <Badge style={{ backgroundColor: row.category?.color }} className="text-white">
-                    {row.category ? row.category.name : '-'}
-                </Badge>
-            ),
+            cell: (row: Transaction) =>
+                row.category ? (
+                    <Badge style={{ backgroundColor: row.category.color }} className="text-white">
+                        {row.category.name}
+                    </Badge>
+                ) : (
+                    <Badge variant="ghost">{t('common.noCategory')}</Badge>
+                ),
         },
         {
             id: 'payment',

@@ -1,14 +1,14 @@
-import { NumericFormat } from 'react-number-format';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
+import { NO_CATEGORY } from '../../../../app/config/constants';
 import type { Transaction } from '../../../../app/entities/Transaction';
-import { getCurrencyInputFormat } from '../../../../app/utils';
 import { useTransaction } from './TransactionContext/useTransaction';
 import { useTransactionFormController } from './modals/TransactionModal/useTransactionFormController';
 
 import DatePickerField from '../../../components/DatePickerField';
 import Input from '../../../components/Input';
+import CurrencyInput from '../../../components/CurrencyInput';
 import Select from '../../../components/Select';
 import Button from '../../../components/Button';
 
@@ -38,16 +38,12 @@ export default function TransactionForm({ transaction, onSuccess }: TProps) {
                 name="amount"
                 control={control}
                 render={({ field: { value, onChange } }) => (
-                    <NumericFormat
+                    <CurrencyInput
                         className="mb-4"
                         placeholder={t('common.amount')}
                         customInput={Input}
-                        {...getCurrencyInputFormat()}
-                        decimalScale={2}
-                        fixedDecimalScale
-                        allowNegative={false}
-                        onValueChange={values => onChange(values.floatValue)}
-                        value={value ?? ''}
+                        onValueChange={onChange}
+                        value={value}
                         error={errors.amount?.message}
                     />
                 )}
@@ -83,7 +79,7 @@ export default function TransactionForm({ transaction, onSuccess }: TProps) {
                         <Select
                             placeholder={t('common.category')}
                             error={errors.category?.message}
-                            options={categoryOptions}
+                            options={[{ value: NO_CATEGORY, label: t('common.noCategory') }, ...categoryOptions]}
                             onChange={onChange}
                             value={value?.toString()}
                             {...fieldProps}

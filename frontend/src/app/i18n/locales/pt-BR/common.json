@@ -14,7 +14,10 @@
         "filters": "Filtros",
         "yes": "Sim",
         "cancel": "Cancelar",
-        "selectColor": "Selecionar cor"
+        "selectColor": "Selecionar cor",
+        "date": "Data",
+        "noCategory": "Sem categoria",
+        "add": "Adicionar"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -87,7 +90,8 @@
             "created": "Conta criada com sucesso!",
             "updated": "Conta atualizada com sucesso!",
             "deleted": "Conta excluída com sucesso!"
-        }
+        },
+        "titleShort": "Contas"
     },
     "categories": {
         "title": "Minhas categorias",
@@ -108,7 +112,8 @@
             "created": "Categoria criada com sucesso!",
             "updated": "Categoria atualizada com sucesso!",
             "deleted": "Categoria excluída com sucesso!"
-        }
+        },
+        "titleShort": "Categorias"
     },
     "transactions": {
         "title": "Transações",
@@ -214,7 +219,6 @@
         "categoryName": "Informe um nome de categoria válido",
         "invalidColor": "Deve ser uma cor hexadecimal válida (ex.: #FF5733)",
         "nameRequired": "O nome não pode ficar vazio",
-        "categoryRequired": "A categoria não pode ficar vazia",
         "amountRequired": "O valor não pode ficar vazio",
         "amountPositive": "O valor deve ser maior que zero",
         "dateRequired": "A data não pode ficar vazia",
@@ -222,5 +226,39 @@
         "methodRequired": "A forma de pagamento não pode ficar vazia",
         "yearRequired": "O ano não pode ficar vazio",
         "invalidYear": "Ano inválido"
+    },
+    "imports": {
+        "button": "Importar Despesas",
+        "upload": {
+            "title": "Importar despesas",
+            "description": "Envie um arquivo CSV com as despesas da sua fatura. Vamos sugerir uma categoria para cada uma automaticamente, e você poderá revisar tudo antes de confirmar.",
+            "account": "Conta",
+            "columns": "O CSV deve ter um cabeçalho com as colunas \"title\", \"amount\" e \"date\".",
+            "proceed": "Prosseguir",
+            "loading": "Categorizando suas despesas… isso pode levar alguns segundos."
+        },
+        "dropzone": {
+            "idle": "Arraste o CSV aqui ou clique para selecionar",
+            "drop": "Solte o arquivo aqui",
+            "hint": "Apenas arquivos .csv (até 5 MB)",
+            "invalidType": "Apenas arquivos .csv são aceitos",
+            "remove": "Remover arquivo"
+        },
+        "review": {
+            "title": "Revisar despesas",
+            "count_one": "{{count}} despesa",
+            "count_other": "{{count}} despesas",
+            "total": "Total",
+            "confirm": "Confirmar importação"
+        },
+        "errors": {
+            "row": "Linha {{row}}",
+            "file": "Arquivo",
+            "aiUnavailable": "Falha ao categorizar as despesas. Tente novamente em alguns minutos.",
+            "generic": "Não foi possível processar o arquivo. Tente novamente."
+        },
+        "toast": {
+            "confirmed": "Despesas importadas com sucesso!"
+        }
     }
 }

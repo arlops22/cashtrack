@@ -5,7 +5,7 @@ import * as SelectPrimitive from '@radix-ui/react-select';
 import { cn } from '../../../app/utils/cn';
 import { labelVariants, selectVariants, supportTextVariants } from './select.variants';
 
-type TProps = ComponentPropsWithRef<'select'> & {
+type TProps = Omit<ComponentPropsWithRef<'select'>, 'onChange' | 'value'> & {
     className?: string;
     selectWrapperClassname?: string;
     selectTriggerClassName?: string;

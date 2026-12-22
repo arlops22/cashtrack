@@ -30,6 +30,8 @@ export interface TransactionContextProps {
     modal: ModalState;
     isFilterModalOpen: boolean;
     setIsFilterModalOpen: (isOpen: boolean) => void;
+    isImportModalOpen: boolean;
+    setIsImportModalOpen: (isOpen: boolean) => void;
     isLoadingTransactions: boolean;
     isLoadingDelete: boolean;
     onOpenEditModal: (transaction: Transaction) => void;
@@ -47,6 +49,7 @@ export function TransactionProvider({ children }: { children: React.ReactNode })
 
     const [modal, setModal] = useState<ModalState>({ type: 'closed' });
     const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+    const [isImportModalOpen, setIsImportModalOpen] = useState(false);
     const [filters, setFilters] = useState<FilterState>({
         account: user?.bankAccounts[0]?.id.toString() ?? '',
         type: 'All',
@@ -106,6 +109,8 @@ export function TransactionProvider({ children }: { children: React.ReactNode })
             setFilters,
             isFilterModalOpen,
             setIsFilterModalOpen,
+            isImportModalOpen,
+            setIsImportModalOpen,
             transactionsData,
             accounts: user?.bankAccounts ?? [],
             isLoadingTransactions: isUserLoading || isLoadingCategories || isLoading,
@@ -126,6 +131,8 @@ export function TransactionProvider({ children }: { children: React.ReactNode })
             setFilters,
             isFilterModalOpen,
             setIsFilterModalOpen,
+            isImportModalOpen,
+            setIsImportModalOpen,
             user,
             isUserLoading,
             modal,
