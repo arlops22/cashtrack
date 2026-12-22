@@ -16,7 +16,8 @@
         "cancel": "Cancel",
         "selectColor": "Select color",
         "date": "Date",
-        "noCategory": "No category"
+        "noCategory": "No category",
+        "add": "Add"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -89,7 +90,8 @@
             "created": "Account successfully created!",
             "updated": "Account successfully updated!",
             "deleted": "Account successfully deleted!"
-        }
+        },
+        "titleShort": "Accounts"
     },
     "categories": {
         "title": "My Categories",
@@ -110,7 +112,8 @@
             "created": "Category successfully created!",
             "updated": "Category successfully updated!",
             "deleted": "Category successfully deleted!"
-        }
+        },
+        "titleShort": "Categories"
     },
     "transactions": {
         "title": "Transactions",

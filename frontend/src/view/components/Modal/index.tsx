@@ -60,7 +60,7 @@ export default function Modal(props: TProps) {
                         </Typography>
                     </div>
 
-                    <div>{children}</div>
+                    <div className="min-w-0">{children}</div>
                 </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
         </DialogPrimitive.Root>

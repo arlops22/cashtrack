@@ -36,7 +36,7 @@ export default function TransactionsDataTable() {
                     >
                         {row.name}
                     </Typography>
-                    <div className="flex items-center gap-2 lg:hidden mt-2">
+                    <div className="flex items-center gap-2 flex-wrap lg:hidden mt-2">
                         {row.category ? (
                             <Badge className="bg-teal-0 text-primary">{row.category.name}</Badge>
                         ) : (
