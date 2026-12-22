@@ -6,13 +6,12 @@ import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import type { TFunction } from 'i18next';
 
+import { NO_CATEGORY } from '../../../../../../app/config/constants';
 import { useConfirmImport, useImportPreview } from '../../../../../../app/hooks/imports';
 import { getApiErrorMessages } from '../../../../../../app/utils';
 import { useTransaction } from '../../TransactionContext/useTransaction';
 
 type Step = 'upload' | 'review';
-
-const NO_CATEGORY = 'none';
 
 const createSchema = (t: TFunction) =>
     z.object({
@@ -62,7 +61,7 @@ export function useImportTransactionsController() {
     const total = watched.reduce((sum, item) => sum + (item?.amount ?? 0), 0);
 
     const reviewCategoryOptions = useMemo(
-        () => [{ value: NO_CATEGORY, label: t('imports.review.noCategory') }, ...categoryOptions],
+        () => [{ value: NO_CATEGORY, label: t('common.noCategory') }, ...categoryOptions],
         [t, categoryOptions],
     );
 

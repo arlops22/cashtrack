@@ -2,6 +2,7 @@ import { NumericFormat } from 'react-number-format';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
+import { NO_CATEGORY } from '../../../../app/config/constants';
 import type { Transaction } from '../../../../app/entities/Transaction';
 import { getCurrencyInputFormat } from '../../../../app/utils';
 import { useTransaction } from './TransactionContext/useTransaction';
@@ -83,7 +84,7 @@ export default function TransactionForm({ transaction, onSuccess }: TProps) {
                         <Select
                             placeholder={t('common.category')}
                             error={errors.category?.message}
-                            options={categoryOptions}
+                            options={[{ value: NO_CATEGORY, label: t('common.noCategory') }, ...categoryOptions]}
                             onChange={onChange}
                             value={value?.toString()}
                             {...fieldProps}

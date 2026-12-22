@@ -14,3 +14,4 @@ export const MONTHS = [
 ] as const;
 
 export const ALL = 'all';
+export const NO_CATEGORY = 'none';

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis } from 'recharts';
 import { useTranslation } from 'react-i18next';
 
+import { NO_CATEGORY } from '../../../../app/config/constants';
 import type { ByCategorySummary } from '../../../../app/services/transactionsService/metrics';
 import { formatChartMonthLabel, formatCurrency } from '../../../../app/utils';
 
@@ -19,14 +20,19 @@ type TProps = {
     data: ByCategorySummary[];
 };
 
-function buildChart(data: ByCategorySummary[]) {
+const NO_CATEGORY_COLOR = '#9ca3af';
+
+function buildChart(data: ByCategorySummary[], noCategoryLabel: string) {
     const config: ChartConfig = {};
     const rows = new Map<string, ChartRow>();
 
     for (const { month, categoryId, categoryName, totalAmount, categoryColor } of data) {
-        const key = `category-${categoryId}`;
+        const key = `category-${categoryId ?? NO_CATEGORY}`;
 
-        config[key] ??= { label: categoryName, color: categoryColor };
+        config[key] ??= {
+            label: categoryName ?? noCategoryLabel,
+            color: categoryColor ?? NO_CATEGORY_COLOR,
+        };
 
         const row = rows.get(month) ?? { month };
         row[key] = totalAmount;
@@ -40,7 +46,7 @@ function buildChart(data: ByCategorySummary[]) {
 
 export default function ExpensesByCategoryChart({ data }: TProps) {
     const { t } = useTranslation();
-    const { chartData, chartConfig, categoryKeys } = useMemo(() => buildChart(data), [data]);
+    const { chartData, chartConfig, categoryKeys } = useMemo(() => buildChart(data, t('common.noCategory')), [data, t]);
 
     return (
         <div className="h-fit w-full bg-white border rounded-md p-4">

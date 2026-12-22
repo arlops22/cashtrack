@@ -15,7 +15,8 @@
         "yes": "Yes",
         "cancel": "Cancel",
         "selectColor": "Select color",
-        "date": "Date"
+        "date": "Date",
+        "noCategory": "No category"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -215,7 +216,6 @@
         "categoryName": "Enter a valid category name",
         "invalidColor": "Must be a valid hex color (e.g. #FF5733)",
         "nameRequired": "Name must not be empty",
-        "categoryRequired": "Category must not be empty",
         "amountRequired": "Amount must not be empty",
         "amountPositive": "Amount must be greater than zero",
         "dateRequired": "Date must not be empty",
@@ -245,7 +245,6 @@
             "count_one": "{{count}} expense",
             "count_other": "{{count}} expenses",
             "total": "Total",
-            "noCategory": "No category",
             "confirm": "Confirm import"
         },
         "errors": {

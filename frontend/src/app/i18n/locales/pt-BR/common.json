@@ -15,7 +15,8 @@
         "yes": "Sim",
         "cancel": "Cancelar",
         "selectColor": "Selecionar cor",
-        "date": "Data"
+        "date": "Data",
+        "noCategory": "Sem categoria"
     },
     "nav": {
         "dashboard": "Dashboard",
@@ -215,7 +216,6 @@
         "categoryName": "Informe um nome de categoria válido",
         "invalidColor": "Deve ser uma cor hexadecimal válida (ex.: #FF5733)",
         "nameRequired": "O nome não pode ficar vazio",
-        "categoryRequired": "A categoria não pode ficar vazia",
         "amountRequired": "O valor não pode ficar vazio",
         "amountPositive": "O valor deve ser maior que zero",
         "dateRequired": "A data não pode ficar vazia",
@@ -245,7 +245,6 @@
             "count_one": "{{count}} despesa",
             "count_other": "{{count}} despesas",
             "total": "Total",
-            "noCategory": "Sem categoria",
             "confirm": "Confirmar importação"
         },
         "errors": {
