@@ -17,7 +17,7 @@ export const spinnerWrapperVariants = cva('h-full flex items-center justify-cent
 export const spinnerEffectsVariants = cva('rounded-full border-transparent border-solid box-border border-l-[3px]', {
     variants: {
         color: {
-            primary: 'border-l-primary-m',
+            primary: 'border-l-primary',
             default: 'border-l-secondary-m',
             white: 'border-l-white',
             danger: 'border-l-feedback-error-m',

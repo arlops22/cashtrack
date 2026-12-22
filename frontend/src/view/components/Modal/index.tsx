@@ -12,13 +12,23 @@ type TProps = Variants & {
     children: React.ReactNode;
     title: string;
     onClose?(): void;
+    isLoading?: boolean;
 };
 
 export default function Modal(props: TProps) {
-    const { open, title, onClose, children, size } = props;
+    const { open, title, onClose, children, size, isLoading = false } = props;
+
+    function handleClose() {
+        if (isLoading) return;
+        onClose?.();
+    }
+
+    function preventWhileLoading(event: Event) {
+        if (isLoading) event.preventDefault();
+    }
 
     return (
-        <DialogPrimitive.Root open={open} onOpenChange={onClose}>
+        <DialogPrimitive.Root open={open} onOpenChange={handleClose}>
             <DialogPrimitive.Portal>
                 <DialogPrimitive.Overlay
                     className={cn(
@@ -26,14 +36,21 @@ export default function Modal(props: TProps) {
                     )}
                 />
 
-                <DialogPrimitive.Content className={modalVariants({ size })}>
+                <DialogPrimitive.Content
+                    className={modalVariants({ size })}
+                    aria-busy={isLoading || undefined}
+                    onEscapeKeyDown={preventWhileLoading}
+                    onPointerDownOutside={preventWhileLoading}
+                    onInteractOutside={preventWhileLoading}
+                >
                     <div className="flex justify-center pb-3">
                         <Button
                             className="absolute top-3 right-3"
                             variant="ghost"
                             color="secondary"
                             size="icon"
-                            onClick={onClose}
+                            onClick={handleClose}
+                            disabled={isLoading}
                         >
                             <X className="w-6 h-6" />
                         </Button>

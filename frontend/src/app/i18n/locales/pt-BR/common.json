@@ -231,7 +231,8 @@
             "description": "Envie um arquivo CSV com as despesas da sua fatura. Vamos sugerir uma categoria para cada uma automaticamente, e você poderá revisar tudo antes de confirmar.",
             "account": "Conta",
             "columns": "O CSV deve ter um cabeçalho com as colunas \"title\", \"amount\" e \"date\".",
-            "proceed": "Prosseguir"
+            "proceed": "Prosseguir",
+            "loading": "Categorizando suas despesas… isso pode levar alguns segundos."
         },
         "dropzone": {
             "idle": "Arraste o CSV aqui ou clique para selecionar",

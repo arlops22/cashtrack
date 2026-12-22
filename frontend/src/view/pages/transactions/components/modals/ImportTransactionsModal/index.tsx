@@ -37,6 +37,7 @@ export default function ImportTransactionsModal() {
             onClose={handleClose}
             title={step === 'upload' ? t('imports.upload.title') : t('imports.review.title')}
             size={step === 'upload' ? 'lg' : 'xl'}
+            isLoading={isPreviewing}
         >
             {step === 'upload' ? (
                 <UploadStep
@@ -45,9 +46,9 @@ export default function ImportTransactionsModal() {
                     file={file}
                     onFileChange={handleFileChange}
                     errors={errors}
-                    isLoading={isPreviewing}
                     onCancel={handleClose}
                     onProceed={handleProceed}
+                    isLoading={isPreviewing}
                 />
             ) : (
                 <ReviewStep

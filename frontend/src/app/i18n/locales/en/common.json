@@ -231,7 +231,8 @@
             "description": "Upload a CSV file with the expenses from your statement. We will suggest a category for each one automatically, and you can review everything before confirming.",
             "account": "Account",
             "columns": "The CSV must have a header row with the columns \"title\", \"amount\" and \"date\".",
-            "proceed": "Continue"
+            "proceed": "Continue",
+            "loading": "Categorizing your expenses… this may take a few seconds."
         },
         "dropzone": {
             "idle": "Drag the CSV here or click to select",

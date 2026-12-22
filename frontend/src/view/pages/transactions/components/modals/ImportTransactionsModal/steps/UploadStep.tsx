@@ -5,6 +5,7 @@ import { useTransaction } from '../../../TransactionContext/useTransaction';
 import Button from '../../../../../../components/Button';
 import FileDropzone from '../../../../../../components/FileDropzone';
 import Select from '../../../../../../components/Select';
+import LoadingOverlay from '../../../../../../components/LoadingOverlay';
 
 type TProps = {
     accountId: string;
@@ -12,18 +13,18 @@ type TProps = {
     file: File | null;
     onFileChange: (file: File | null) => void;
     errors: string[];
-    isLoading: boolean;
     onCancel: () => void;
     onProceed: () => void;
+    isLoading: boolean;
 };
 
 export default function UploadStep(props: TProps) {
-    const { accountId, onAccountChange, file, onFileChange, errors, isLoading, onCancel, onProceed } = props;
+    const { accountId, onAccountChange, file, onFileChange, errors, onCancel, onProceed, isLoading } = props;
     const { t } = useTranslation();
     const { accounts } = useTransaction();
 
     return (
-        <div className="space-y-4">
+        <div className="relative space-y-4">
             <p className="text-gray-700">{t('imports.upload.description')}</p>
 
             <Select
@@ -38,26 +39,15 @@ export default function UploadStep(props: TProps) {
             <p className="text-xs text-gray-700">{t('imports.upload.columns')}</p>
 
             <div className="flex justify-end gap-2">
-                <Button
-                    size="md"
-                    type="button"
-                    variant="outlined"
-                    color="secondary"
-                    onClick={onCancel}
-                    disabled={isLoading}
-                >
+                <Button size="md" type="button" variant="outlined" color="secondary" onClick={onCancel}>
                     {t('common.cancel')}
                 </Button>
-                <Button
-                    size="md"
-                    type="button"
-                    onClick={onProceed}
-                    isLoading={isLoading}
-                    disabled={!file || !accountId}
-                >
+                <Button size="md" type="button" onClick={onProceed} disabled={!file || !accountId}>
                     {t('imports.upload.proceed')}
                 </Button>
             </div>
+
+            {isLoading && <LoadingOverlay message={t('imports.upload.loading')} />}
         </div>
     );
 }

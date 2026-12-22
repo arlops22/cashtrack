@@ -1,7 +1,6 @@
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-
 import { useAccountFormController } from './useAccountFormController';
 import { useBankAccount } from '../../BankAccountContext/useBankAccount';
 
