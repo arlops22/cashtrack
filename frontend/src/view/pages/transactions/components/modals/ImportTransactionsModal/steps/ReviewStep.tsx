@@ -6,11 +6,10 @@ import {
     type UseFieldArrayRemove,
     type UseFormRegister,
 } from 'react-hook-form';
-import { NumericFormat } from 'react-number-format';
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { formatCurrency, getCurrencyInputFormat } from '../../../../../../../app/utils';
+import { formatCurrency } from '../../../../../../../app/utils';
 import type { ReviewSchema } from '../useImportTransactionsController';
 
 import {
@@ -25,6 +24,7 @@ import {
     TableSelect,
 } from '../../../../../../components/ui/Table';
 import Button from '../../../../../../components/Button';
+import CurrencyInput from '../../../../../../components/CurrencyInput';
 
 type TProps = {
     register: UseFormRegister<ReviewSchema>;
@@ -91,15 +91,11 @@ export default function ReviewStep(props: TProps) {
                                         control={control}
                                         name={`transactions.${index}.amount`}
                                         render={({ field: { value, onChange } }) => (
-                                            <NumericFormat
+                                            <CurrencyInput
                                                 customInput={TableInput}
                                                 aria-label={t('common.amount')}
-                                                {...getCurrencyInputFormat()}
-                                                decimalScale={2}
-                                                fixedDecimalScale
-                                                allowNegative={false}
-                                                onValueChange={values => onChange(values.floatValue)}
-                                                value={value ?? ''}
+                                                onValueChange={onChange}
+                                                value={value}
                                                 error={errors.transactions?.[index]?.amount?.message}
                                             />
                                         )}

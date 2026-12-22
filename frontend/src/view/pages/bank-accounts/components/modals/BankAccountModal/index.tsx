@@ -1,14 +1,13 @@
 import { Controller } from 'react-hook-form';
-import { NumericFormat } from 'react-number-format';
 import { useTranslation } from 'react-i18next';
 
-import { getCurrencyInputFormat } from '../../../../../../app/utils';
 
 import { useAccountFormController } from './useAccountFormController';
 import { useBankAccount } from '../../BankAccountContext/useBankAccount';
 
 import Modal from '../../../../../components/Modal';
 import Input from '../../../../../components/Input';
+import CurrencyInput from '../../../../../components/CurrencyInput';
 import Button from '../../../../../components/Button';
 import Select from '../../../../../components/Select';
 import ColorPickerField from '../../../../../components/ColorPickerField';
@@ -66,16 +65,12 @@ export default function BankAccountModal() {
                         name="initialBalance"
                         control={control}
                         render={({ field }) => (
-                            <NumericFormat
+                            <CurrencyInput
                                 className="mb-4"
                                 placeholder={t('bankAccounts.modal.initialBalance')}
                                 customInput={Input}
                                 value={field.value}
-                                onValueChange={values => field.onChange(values.floatValue)}
-                                {...getCurrencyInputFormat()}
-                                decimalScale={2}
-                                fixedDecimalScale
-                                allowNegative={false}
+                                onValueChange={field.onChange}
                             />
                         )}
                     />
